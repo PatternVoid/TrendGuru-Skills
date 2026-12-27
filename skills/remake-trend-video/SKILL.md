@@ -1,6 +1,6 @@
 ---
 name: remake-trend-video
-description: Remake a TrendGuru reference shot by shot, swap the cast or animate a recurring series. Use for local cartoons, external video models through Higgsfield or other connected MCP servers, hybrid edits, phoneme lip sync and character acting. For hosted Studio format adaptation use copy-a-trend.
+description: Remake a TrendGuru reference shot by shot, swap the cast or animate a recurring series. Use for local cartoons, external video models through Higgsfield or other connected MCP servers, hybrid edits, automatic lip sync, persistent character voices and acting. For hosted Studio format adaptation use copy-a-trend.
 license: MIT
 ---
 
@@ -13,7 +13,7 @@ For a full production request deliver a watchable video, a link to the source an
 - Determine what is locked (story, lines, timing, cast, language) and the desired look. A cartoon is a visual choice. It can be drawn locally or generated through a provider. A faithful remake can also use live-action style. Preserve an existing project's look and tools unless the user asks for a change.
 - Honor an explicitly chosen route. For an existing local cartoon reuse compatible art and rig controls. For a hosted TrendGuru adaptation with a new story, use copy-a-trend. For Higgsfield or another external generator inspect the actual connector, model capabilities and authorization. For hybrid work agree which stages are external and what stays local. Never infer a provider choice from a reference style, branded mention in a source, or subscription alone.
 - If the route is unclear and the choice affects cost, privacy or output, inspect available tools without spending. Ask one short question offering only viable options, such as local character animation or a connected video model. Continue safe planning while waiting. Do not upload, spend or silently change routes.
-- For external or hybrid work read [external-video.md](references/external-video.md) before sending assets or jobs. For character performance or speech read [acting.md](references/acting.md). For a request limited to a plan or test shot, stop at that scope. A plan can use estimates and local analysis only. Never start a test render for a plan.
+- For external or hybrid work read [external-video.md](references/external-video.md) before sending assets or jobs. For speech read [cast.md](references/cast.md) and [acting.md](references/acting.md). For a request limited to a plan or test shot, stop at that scope. A plan can use estimates and local analysis only. Never start a test render for a plan.
 
 For example, “Make this with my characters” may leave the route open. Offer a concise choice when both work. “Should I animate your characters locally or use the video model connected to your account?” If the user says “Higgsfield, cartoon style, keep my audio,” keep all three choices and verify support. Do not ask again just because a step is paid when the user already authorized that exact scope and sufficient spend.
 
@@ -36,16 +36,20 @@ node "<skill>/scripts/timeline.mjs" plan breakdown.json 30 > plan.json
 ```
 
 - Work from `cuts` in order. Each interval includes `frame` and excludes `endFrame`. Use absolute frame numbers to avoid accumulated rounding errors. If the helper flags missing or conflicting timing, inspect the original data. Keep any correction in a separate working copy and disclose it.
-- `text-match` means the matching captions reassemble the transcript in order after whitespace normalization. Check repeated captions, title cards, speaker changes and silent shots by hand. It cannot establish spoken word timestamps. For `review`, align the transcript manually to the action and check coverage. Never invent missing dialogue or read every sign aloud.
+- `text-match` means the matching captions reassemble the transcript in order after whitespace normalization. Check repeated captions, title cards, speaker changes and silent shots by hand. It cannot establish spoken word timestamps. For `review`, match the transcript to speakers and actions, then check coverage. Never invent missing dialogue or read every sign aloud.
 - Assign each recurring role to a specific local character sheet. Record silhouette, colors, outfit changes, relative size, screen direction and who holds each prop. Preserve supporting roles when they cause later events. Keep a shot ledger with source action, replacement actor, setting, framing, pose change, visible outcome and callback. Check that every joke is legible without audio.
+
+## Keep the cast across episodes
+
+For spoken roles, find the private series directory alongside earlier episodes and character sheets. Use the same `series-cast.json` and stable character IDs in every episode. Reuse existing voice assignments from prior production files where available. Before synthesis run [cast.mjs](references/cast.md) against the provider's available voices for the chosen locale. Give each new speaker a distinct voice. Use the resolved assignments for all takes and retries. Never reset the cast when a character skips an episode. If a voice goes missing, stop before spending and flag the exact role. A new dub can have its own cast. Keep the registry with the series when moving between Codex and Claude.
 
 ## Produce the episode
 
 Use the selected renderer or provider. Test a difficult action and a close-up first. For 2D, separate expressions, hands, objects and backgrounds so actions have visible consequences. For generated clips, use supported character references, pick the nearest supported duration, then retime and trim to the locked frame range. Disable generated audio when replacing it. Reuse approved assets. Before paid work check cost, approved limits and which assets may be sent outside the machine.
 
-For a talking character, use a clean neutral face with no drawn mouth under the replacement layer. Hide the original mouth, including lip edges and teeth, through every pose. Place only one mouth in face-local coordinates. Drive the speaking face from aligned phonemes on the final dialogue track. Use the bundled viseme helper for local rigs as detailed in the acting guide. Keep listeners and voiceover-only scenes free of speech motion. Check stills at silence, maximum opening, turns and prop crossings.
+For a talking character, use a clean neutral face with no drawn mouth under the replacement layer. Hide the original mouth, including lip edges and teeth, through every pose. Place only one mouth in face-local coordinates. Drive the speaking face from aligned phonemes on the final dialogue track. For a local rig, build the manifest from the script, speaker IDs, final dry stems and visibility windows. Run [align.mjs](references/acting.md) automatically for English or Russian. Apply the resulting per-speaker animation controls. Never ask for hand-timed phonemes. Keep listeners and voiceover-only scenes free of speech motion. Check stills at silence, maximum opening, turns and prop crossings.
 
-Record a continuous take in the target language. For character timestamps like ElevenLabs alignment run the following **locally**. Keep the response private. It may contain the audio itself.
+For dialogue record separate dry tracks per actor in the target language. Check each turn against its window before alignment. For continuous narration with matching character timestamps like ElevenLabs alignment run the following **locally**. Keep the response private. It may contain the audio itself.
 
 ~~~sh
 node "<skill>/scripts/voice-audit.mjs" plan.json take.json
