@@ -2,6 +2,8 @@
 
 Use stable IDs for each actor. Tag visible dialogue, off-screen speech, narrator, singing, laughter, reactions and silence. Identify who is in frame and whose voice is actually heard. A character named in narration is not the narrator by default. Reading a sign aloud does not make the sign holder speak.
 
+For a Radar source, start with `plan.speechTurns` and the episode’s explicit mapping from `S1`, `S2` and other confirmed source IDs to the saved actor IDs. Require `plan.confirmedDialogue` before automatic dialogue casting. Keep an unresolved `unknown` turn for review. The speaker can remain the same across several shots. Multiple speakers can share a shot. Keep each turn’s seconds and text intact and mark off-screen intervals separately. For `seriesTiming.timingSource` of `audio`, the model estimates timing from sound. Archived `scene` and `captions` timings show approximate scene boundaries only. Confirm that the performance fits and use the final recorded audio for lip sync.
+
 ## Plan the acting
 
 - Build a clean neutral face. Remove original painted mouth and brows before rigging replacements. Keep nose, muzzle, cheek markings, pupils, teeth and lip edge in the correct order through turns. Author head, lids, brows, cheeks, jaw, arms and props separately. Anchor them in head or body space. Check the silhouette, gaze direction and contact points at full resolution.

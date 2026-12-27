@@ -23,7 +23,7 @@ Select Codex in the installer. For a manual project install, copy selected direc
 
 Use `/mcp` to authenticate and `/trendguru:trendguru-setup` to check access. If you installed standalone skills instead of the plugin, connect once using `claude mcp add --transport http trendguru https://trend.guru/api/mcp`.
 
-Choose your workspace in the sign-in flow. Reuse an existing connection even if it has a different alias. Keep credentials out of prompts, logs and git. In another MCP client, verify that it supports skills, local file access and binary uploads before relying on those steps.
+Choose your workspace in the sign-in flow. Reuse an existing connection even if it has a different alias. Manage social account connections in the dashboard. A TrendGuru profile groups accounts. Keep credentials out of prompts, logs and git. In another MCP client, verify that it supports skills, local file access and binary uploads before relying on those steps.
 
 **Try this first** — “List the profiles and connected accounts I can use, check the balance and show two rising videos from a niche I follow on an enabled platform. No purchases, uploads or posts.”
 
@@ -62,7 +62,7 @@ Compare a ready-made recipe with another format, or change just one hook within 
 
 ## From a radar hit to an episode
 
-1. Ask for the reference link and a ready breakdown. Select a specific video ID. For a new story in the same format use hosted adaptation. For a shot-matched episode use a local renderer or a compatible connected video model and assets you can legally reuse.
+1. Ask for the reference link and a ready breakdown. Select a specific video ID. For automatic dialogue, check the complete transcript against non-overlapping turns from two to four confirmed speakers. New timings are model estimates from audio. Archived timings show approximate scene boundaries. A caption or a change of shot cannot identify who spoke. For a new story in the same format use hosted adaptation. For a shot-matched episode use a local renderer or a compatible connected video model and assets you can legally reuse.
 2. Name the route if you have a preference. For example, “Use my connected Higgsfield MCP for the shots, keep my voice and edit locally. Check support for both character sheets and quote one test shot before uploading.” The agent checks the connection and model capabilities first. This package includes the TrendGuru server configuration only. External generation needs a separate working connector. Give the agent your cast sheets, language and what must stay fixed. Have it render one difficult shot first. The [local helpers](skills/remake-trend-video/scripts/) use Node.js 18+ and FFprobe. They check narration pressure, cut logs and output timing. Use a [saved cast](skills/remake-trend-video/references/cast.md) to keep distinct voices across episodes. For English and Russian dialogue, the [acting guide](skills/remake-trend-video/references/acting.md) covers automatic local phoneme alignment with FFmpeg and an optional EchoGarden installation. The helper produces per-speaker face controls for a local rig. Rendering requires your own production tools. A breakdown alone cannot verify original lip sync or supply original footage.
 3. Review the final MP4. Name the exact file, accounts, date and time zone to schedule. Ask for post IDs and per-account states. If a client must approve, specify a future slot and check the effect of approval before sharing a link.
 4. After publication, compare performance within each account and choose one variable to test next.

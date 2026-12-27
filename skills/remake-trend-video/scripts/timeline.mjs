@@ -27,6 +27,39 @@ function dialogue(scenes, speech) {
   return offset === source.length ? lines : null;
 }
 
+// Speech windows and picture cuts are independent. A turn can cross a cut,
+// and speakers can change while the camera stays on one character.
+function speechTiming(data, seconds) {
+  const seriesTiming = data.seriesTiming ?? null;
+  const speechTurns = data.speechTurns ?? [];
+  check(Array.isArray(speechTurns), 'Malformed speech turns');
+  const speakers = new Set();
+  let resolved = true;
+  let lastStart = 0;
+  let lastEnd = 0;
+  for (const [i, turn] of speechTurns.entries()) {
+    const { speaker, text, start, end } = turn ?? {};
+    check(typeof text === 'string' && text.trim() && typeof speaker === 'string' &&
+      (speaker === 'unknown' || /^S[1-9]\d*$/.test(speaker)), 'Invalid speaker or text at turn ' + i);
+    check(Number.isFinite(start) && Number.isFinite(end) && start >= lastStart &&
+      start < end && end <= seconds + 1e-6, 'Invalid timing at turn ' + i);
+    lastStart = start;
+    // Keep genuine overlapping lines and uncertain assignments available for
+    // manual editing, but never use them to auto-cast a conversation.
+    if (start < lastEnd || speaker === 'unknown') resolved = false;
+    lastEnd = end;
+    if (!speakers.has(speaker)) {
+      if (speaker !== 'S' + (speakers.size + 1)) resolved = false;
+      speakers.add(speaker);
+    }
+  }
+  const confirmedDialogue = seriesTiming?.dialogue === true &&
+    ['audio','scene'].includes(seriesTiming.timingSource) && resolved &&
+    speakers.size >= 2 && speakers.size <= 4 && seriesTiming.speakers === speakers.size &&
+    typeof data.speech === 'string' && sameText(speechTurns.map(turn => turn.text).join(' ')) === sameText(data.speech);
+  return { speechTurns, seriesTiming, confirmedDialogue };
+}
+
 export function timeline(data, fps = 30) {
   check(Number.isInteger(fps) && fps > 0 && fps <= 240, 'Choose an integer fps from 1 to 240');
   const { status, videoId, url, format, scenes, speech } = data;
@@ -50,7 +83,7 @@ export function timeline(data, fps = 30) {
   const lines = dialogue(cuts, speech);
   for (const cut of cuts) cut.line = lines ? lines[cut.index] : null;
   return { videoId, url, format, fps, frames: cuts.at(-1).endFrame, seconds, speech: speech ?? null,
-    alignment: lines ? 'text-match' : 'review', cuts };
+    ...speechTiming(data, seconds), alignment: lines ? 'text-match' : 'review', cuts };
 }
 
 export function verify(plan, actual, info) {
@@ -65,7 +98,7 @@ export function verify(plan, actual, info) {
   const times = info.frames.filter(f => f.media_type === 'video');
   check(times.length === plan.frames && times.every((f, i) =>
     Math.abs(Number(f.best_effort_timestamp_time) - i / plan.fps) < 0.001), 'Irregular or offset frame timestamps');
-  if (plan.speech?.trim()) {
+  if (plan.speech?.trim() || plan.speechTurns?.length) {
     const a = info.streams.find(s => s.codec_type === 'audio');
     check(a && Math.abs(Number(a.duration) - plan.frames / plan.fps) < 0.1, 'Missing or truncated audio track');
   }

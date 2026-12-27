@@ -142,3 +142,17 @@ test('approval and delivery use the version the user saw',()=>{
     }
   }
 });
+
+test('MCP groups existing social accounts without managing their connection lifecycle',()=>{
+  assert.ok(baseline.create_profile && baseline.get_account && baseline.update_account && baseline.refresh_account);
+  assert.deepEqual(Object.keys(baseline).filter(name=>/^(?:create|connect|disconnect|delete)_account$|_logs$/.test(name)),[]);
+  assert.match(skills['trendguru-setup'],/social account happens in the dashboard/);
+});
+test('hosted series, discovery and remake instructions use confirmed dialogue evidence',()=>{
+  for (const slug of ['studio-series','copy-a-trend','studio-autopilot','remake-trend-video','trend-radar-brief']) {
+    for (const field of ['speechTurns','seriesTiming.dialogue','seriesTiming.speakers','unknown'])
+      assert.ok(skills[slug].includes('`'+field+'`'),slug+' '+field);
+  }
+  for (const field of ['sourceLanguage','none','voiceover','timingSource'])
+    assert.ok(skills['studio-series'].includes('`seriesTiming.'+field+'`'),field);
+});
