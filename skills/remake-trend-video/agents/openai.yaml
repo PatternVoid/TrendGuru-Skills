@@ -1,4 +1,4 @@
 interface:
   display_name: "Remake a Trend Video"
   short_description: "Use a local rig or connected model for a timed remake"
-  default_prompt: "Use $remake-trend-video to remake my TrendGuru reference with my cast, confirm the production route and check dialogue sync and cuts."
+  default_prompt: "Use $remake-trend-video to remake my TrendGuru reference with my cast, reuse the series voices, confirm the production route and check automatic lip sync and cuts."
