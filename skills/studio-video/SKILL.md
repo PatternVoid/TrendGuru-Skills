@@ -1,6 +1,6 @@
 ---
 name: studio-video
-description: "Make an original hosted TrendGuru video from a brief, supplied material or saved format, choose images, AI clips or motion graphics and guide step-by-step or automatic production. For local shot-matched remakes use remake-trend-video."
+description: "Make an original hosted TrendGuru video from a brief, supplied material or saved format, choose images, AI clips or motion graphics and guide step-by-step or automatic production. For shot-matched remakes using local animation or a separate provider MCP use remake-trend-video."
 license: MIT
 ---
 
@@ -16,7 +16,7 @@ A compact estimate request looks like this.
 {"generator":"video","topic":"Why the same train sounds different as it passes. Open on the pitch change.","language":"English","values":{"seconds":30,"sceneCount":5,"format":"9:16","visualMode":"image","zoom":true,"speech":"voiceover","voiceId":"auto","subtitles":true},"payFrom":"balance","reviewMode":"step","dryRun":true}
 ```
 
-Use `visualMode` of `image` for moving stills, `video` for clips, `motion` for procedural graphics or `auto` for a mix when supported. Use `speech: "none"` for silence and `oncamera` only for compatible video with audio. For music or narration set `clipAudio: false` when source sound is unnecessary. Verify that the selected model actually supports silent generation before claiming savings. Prefer native-language voices. For recurring characters use an existing compatible format, or use the local workflow with authorized reference sheets. Do not invent model IDs or assume unreleased settings are deployed.
+Use `visualMode` of `image` for moving stills, `video` for clips, `motion` for procedural graphics or `auto` for a mix when supported. Use `speech: "none"` for silence and `oncamera` only for compatible video with audio. For music or narration set `clipAudio: false` when source sound is unnecessary. Verify that the selected model actually supports silent generation before claiming savings. Prefer native-language voices. For recurring characters use an existing compatible format, or use a remake workflow with authorized reference sheets and the chosen local or external tools. Do not invent model IDs or assume unreleased settings are deployed.
 
 ## Quote and run
 

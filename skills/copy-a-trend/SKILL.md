@@ -1,12 +1,12 @@
 ---
 name: copy-a-trend
-description: "Adapt a TikTok or YouTube Shorts trend to a new topic or language via hosted TrendGuru Studio. Use for automatic format adaptation with a budget. For the same story and cut times with a new cast, use remake-trend-video."
+description: "Adapt a TikTok or YouTube Shorts trend to a new topic or language via hosted TrendGuru Studio. Use for automatic format adaptation with a budget. For the same story and cut times, local animation or an external generator such as Higgsfield, use remake-trend-video."
 license: MIT
 ---
 
 # Adapt a trend in Studio
 
-Find the requested video ID via `list_trends`. For discovery use `autoCopy: true`. For a specific selection verify the URL before spending. Inspect `get_trend_breakdown` for `autoCopy.fit`, blockers and the planned generator. If analysis is unavailable quote its separate cost before buying. Be clear that hosted copying can change scenes, voice and story. If a user expects the same script and cuts, take the local remake route instead. Do not invent an available replacement for a blocked pick.
+Find the requested video ID via `list_trends`. For discovery use `autoCopy: true`. For a specific selection verify the URL before spending. Inspect `get_trend_breakdown` for `autoCopy.fit`, blockers and the planned generator. If analysis is unavailable quote its separate cost before buying. Be clear that hosted copying can change scenes, voice and story. If the user requests a specific external provider or the original script and cuts, route to remake-trend-video and skip the hosted estimate unless the user wants a comparison. Do not invent an available replacement for a blocked pick.
 
 Call `get_usage`. Choose authorized funding explicitly, `payFrom: "balance"` or `"own"`. Own keys still incur provider charges and platform costs. Set the requested topic and language. A recorded chat uses a narrower language set. For an inset meme review permission to reuse footage and audio. Set `meme: false` when omitting it and confirm the estimate still supports this choice.
 
