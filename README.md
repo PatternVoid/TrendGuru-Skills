@@ -48,7 +48,7 @@ Choose your workspace in the sign-in flow. Reuse an existing connection even if 
 | [clip-production](skills/clip-production/) | Subtitle my footage, animate a statistic or replay my scripted chat. |
 | [studio-review](skills/studio-review/) | Resume this generation and redo only the second shot. Keep the approved frames. |
 | [studio-formats](skills/studio-formats/) | Save this Studio run as a series format and quote the next episode. |
-| [format-experiment](skills/format-experiment/) | Compare two ready formats with my cast and measure results at equal post ages. |
+| [format-experiment](skills/format-experiment/) | Compare two formats with my cast and measure results at equal post ages. |
 | [weekly-content-plan](skills/weekly-content-plan/) | Plan a seven-day experiment across two time zones. Leave the calendar untouched. |
 | [pinterest-pin](skills/pinterest-pin/) | Show this Pin, destination link, public board and local time before I approve. |
 | [post-everywhere](skills/post-everywhere/) | Schedule only the selected MP4 for these two accounts and verify each destination. |
