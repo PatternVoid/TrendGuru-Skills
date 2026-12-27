@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Studio Autopilot"
+  short_description: "Manage recurring creation and publication"
+  default_prompt: "Use $studio-autopilot to plan a daily series with review time before each slot and a cost estimate. Leave the rules unchanged."

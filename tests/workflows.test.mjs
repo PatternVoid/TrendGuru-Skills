@@ -21,18 +21,22 @@ test('all discovered skills have portable names, descriptions and documented rou
   const entry=JSON.parse(read('.claude-plugin/marketplace.json')).plugins[0];
   assert.equal(plugin.version,entry.version);
   assert.equal(plugin.name,entry.name);
+  assert.equal(plugin.description,entry.description);
+  assert.equal(plugin.description,JSON.parse(read('.claude-plugin/marketplace.json')).metadata.description);
   assert.equal(JSON.parse(read('.mcp.json')).mcpServers[entry.name].url,'https://trend.guru/api/mcp');
 });
 test('every MCP tool has a workflow and example tool names are current', () => {
   const all=Object.values(skills).join('\n');
   for (const name of Object.keys(baseline)) assert.ok(all.includes('`'+name+'`'),name);
-  for(const [,name] of all.matchAll(/`((?:create|list|get|publish|approve|update|delete|retry|make|wait|review|estimate|copy|open|analyze|validate)_[a-z_]+)`/g)) {
+  for(const [,name] of all.matchAll(/`((?:create|list|get|publish|approve|update|delete|retry|make|wait|review|estimate|copy|open|analyze|validate|preview|sync|describe|run|plan|refresh|add|remove|unpublish|prepare|disconnect|revoke|reject|generate|transcribe|render|pause|search|edit|draft|translate|set|launch|quote)_[a-z_]+)`/g)) {
     assert.ok(Object.hasOwn(baseline,name),name);
   }
 });
 test('detect changes in required fields, bounds and tools, ignore descriptions',()=>{
   const sample={name:'alpha',inputSchema:{type:'object',properties:{limit:{type:'integer',maximum:5}}}};
   const expected=contract({result:{tools:[sample]}});
+  assert.deepEqual(contract({alpha:{inputSchema:sample.inputSchema}}),expected);
+  assert.deepEqual(contract({alpha:{input:sample.inputSchema}}),expected);
   sample.inputSchema.properties.limit.description='different';
   assert.deepEqual(drift(contract({tools:[sample]}),expected),[]);
   sample.inputSchema.properties.limit.maximum=10;
@@ -71,11 +75,70 @@ test('every fenced JSON example is an offline estimate with known inputs',()=>{
 });
 test('document important side effects in each high-risk route',()=>{
   for(const [skill,checks] of Object.entries({
+    'media-production':[/quote_model/,/quote_render/,/paymentRequestKey/,/duplicate_request/,/explicit request/],
+    'format-experiment':[/recipe:/,/query.source/,/query.sort/,/query.accountId/,/get_post_timeline/,/observedAt/,/equal-age/,/inconclusive/],
+    'studio-autopilot':[/preview_autopilot/,/enabled: false/,/writes Studio records/,/batchKey/,/scheduled publication/,/Pinterest/],
+    'trend-niches':[/list_trend_presets/,/add_trend_preset/,/remove_trend_preset/,/catalog/,/one niche/],
+    'studio-sources':[/sourceIds/,/feedId/,/untrusted/,/dependencies/],
+    'studio-series':[/voiceId/,/mouth/,/taskRevision/,/no_series_trend/],
+    'pinterest-pin':[/each Pin/,/boardId/,/updatedAt/,/pinterestConfirmedAccountIds/,/all failed destinations/],
     'client-approval':[/immediately/,/one-time/,/authorization/],
     'post-management':[/all failed destinations/,/remote deletion/,/reconcile/],
     'post-everywhere':[/publishes immediately/,/rejected takes/,/timeout/i],
-    'studio-review':[/all pending/,/502/,/explicit approval/],
+    'studio-review':[/all pending/,/502/,/explicit approval/,/taskRevisions/,/scheduledFor/],
     'remake-trend-video':[/clean neutral face/,/across cuts/,/original footage/],
     'credit-budget':[/null estimate/,/hard limit/,/upper bound/],
   })) for (const check of checks) assert.match(skills[skill],check);
+});
+
+test('nested schemas detect confirmations and task revision constraints',()=>{
+  const data={tools:[{name:'review',inputSchema:{type:'object',properties:{
+    data:{type:'object',required:['confirm'],properties:{confirm:{const:true}}},
+    taskRevisions:{type:'object',additionalProperties:{type:'integer',minimum:1}}
+  }}}]};
+  const before=contract(data);
+  data.tools[0].inputSchema.properties.taskRevisions.additionalProperties.minimum=0;
+  assert.deepEqual(drift(contract(data),before),['review']);
+  data.tools[0].inputSchema.properties.taskRevisions.additionalProperties.minimum=1;
+  data.tools[0].inputSchema.properties.data.properties.confirm.const=false;
+  assert.deepEqual(drift(contract(data),before),['review']);
+});
+
+test('only catalog subscriptions and local post deletion are exposed',()=>{
+  const docs=Object.values(skills).join('\n')+read('README.md');
+  for (const forbidden of ['create_trend_niche','update_trend_niche','delete_trend_niche','unpublish_post','delete_platform_copies','prepare_platform_deletion']) {
+    assert.ok(!Object.hasOwn(baseline,forbidden),forbidden);
+    assert.ok(!docs.includes(forbidden),forbidden);
+  }
+});
+
+test('explain workspace and retry guards for management writes',()=>{
+  for (const slug of ['studio-formats','format-experiment','studio-sources','studio-autopilot','trend-niches']) {
+    for (const field of ['workspaceId','requestId','confirm: true'])
+      assert.ok(skills[slug].includes('`'+field+'`'),slug+' '+field);
+  }
+});
+
+test('management confirmations are required, scoped and retry-safe',()=>{
+  const actions=Object.entries(baseline).filter(([,rule])=>rule.fields.workspaceId);
+  assert.ok(actions.length>0);
+  for (const [tool,rule] of actions) {
+    for(const field of ['workspaceId','requestId','confirm']) assert.ok(rule.required.includes(field),tool+' '+field);
+    assert.equal(rule.fields.confirm.const,true,tool);
+    assert.equal(rule.fields.requestId.format,'uuid',tool);
+  }
+  assert.ok(baseline.approve_post.fields.data.required.includes('version'));
+  for(const field of ['taskId','taskRevision','taskRevisions']) assert.ok(baseline.review_stage.fields[field],field);
+  assert.ok(baseline.list_content.fields.query.properties.source.enum.includes('trendguru'));
+  assert.ok(baseline.list_content.fields.query.properties.sort.enum.includes('recent'));
+  assert.deepEqual(baseline.preview_autopilot.required,['data']);
+});
+
+test('approval and delivery use the version the user saw',()=>{
+  for (const tool of ['review_stage','approve_generation','publish_generation']) {
+    assert.ok(baseline[tool].required.includes('revision'),tool);
+    for(const [slug,text] of Object.entries(skills)) {
+      if(text.includes('`'+tool+'`')) assert.match(text,/`revision`/,slug);
+    }
+  }
 });

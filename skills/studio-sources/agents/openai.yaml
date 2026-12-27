@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Studio Sources"
+  short_description: "Build and diagnose news sources and feeds"
+  default_prompt: "Use $studio-sources to check which of my news sources still deliver fresh, usable material. Report issues without changes."

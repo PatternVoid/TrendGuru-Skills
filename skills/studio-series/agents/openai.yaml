@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Studio Series"
+  short_description: "Keep character identities and voices across episodes"
+  default_prompt: "Use $studio-series to quote a two-character episode from a watched niche. Check voices and mouth placement before production."

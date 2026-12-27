@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Media Production"
+  short_description: "Quote models, render templates and manage media"
+  default_prompt: "Use $media-production to price a single clip and check my uploaded references. Keep generation and publication off."

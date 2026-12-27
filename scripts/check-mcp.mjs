@@ -5,16 +5,19 @@ import { resolve } from 'node:path';
 
 // Keep only public input structure. No session data, strings from descriptions,
 // defaults, examples, outputs or user information belong in the fixture.
-const keys = ['type','enum','minimum','maximum','minLength','maxLength','minItems','maxItems','items','anyOf','oneOf'];
+const keys = ['type','enum','minimum','maximum','minLength','maxLength','minItems','maxItems','items','anyOf','oneOf','allOf','additionalProperties','pattern','format','const','minProperties','maxProperties'];
 function shape(field) {
   if (Array.isArray(field)) return field.map(shape);
   if (field === null || typeof field !== 'object') return field;
-  return Object.fromEntries(keys.filter(k => Object.hasOwn(field,k)).map(k => [k,shape(field[k])]));
+  const out = Object.fromEntries(keys.filter(k => Object.hasOwn(field,k)).map(k => [k,shape(field[k])]));
+  if (field.properties) out.properties = Object.fromEntries(Object.entries(field.properties).map(([k,v])=>[k,shape(v)]));
+  if (field.required) out.required = [...field.required].sort();
+  return out;
 }
 export function contract(input) {
   const data = input?.result ?? input;
   if (!data || data.nextCursor) throw Error('Provide one complete tools/list result');
-  const tools = Array.isArray(data.tools) ? data.tools : Object.entries(data).map(([name,t])=>({ name, inputSchema:t.input }));
+  const tools = Array.isArray(data.tools) ? data.tools : Object.entries(data).map(([name,t])=>({ name, inputSchema:t?.inputSchema ?? t?.input }));
   if (!tools.length || new Set(tools.map(t => t.name)).size !== tools.length) throw Error('No tools or duplicate name');
   return Object.fromEntries(tools.map(({name,inputSchema:s})=>{
     if (!name || s?.type !== 'object') throw Error('Missing tool name or input schema');

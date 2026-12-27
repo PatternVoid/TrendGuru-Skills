@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Pinterest Pin"
+  short_description: "Check a finished Pin, public board and exact time"
+  default_prompt: "Use $pinterest-pin to prepare a single Pin for my review. Show the media, destination, board and time before scheduling."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Radar Setup"
+  short_description: "Follow Radar topics and manage digest settings"
+  default_prompt: "Use $trend-niches to compare my followed topics with available presets. Show proposed changes before writing."

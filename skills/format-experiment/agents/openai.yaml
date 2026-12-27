@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Format Experiment"
+  short_description: "Test content formats against comparable posts"
+  default_prompt: "Use $format-experiment to compare two Studio recipes for my own cast. Show the hypothesis, cost and decision rule before making changes."

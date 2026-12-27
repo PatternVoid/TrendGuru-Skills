@@ -1,7 +1,7 @@
 {
   "name": "trendguru",
-  "description": "TrendGuru MCP workflows for trend research, local and external video remakes, Studio production, budget checks, approvals, publishing and analytics.",
-  "version": "1.4.0",
+  "description": "TrendGuru MCP workflows for Radar, sources, recurring characters, local and external video, Studio Autopilot, budgets, approvals, publishing and analytics.",
+  "version": "1.5.0",
   "author": {
     "name": "TrendGuru",
     "url": "https://trend.guru"
@@ -18,7 +18,9 @@
     "trends",
     "content-creation",
     "publishing",
-    "carousel"
+    "carousel",
+    "autopilot",
+    "pinterest"
   ],
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://trend.guru/privacy/"
