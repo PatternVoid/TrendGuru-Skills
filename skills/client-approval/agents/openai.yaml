@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Client Approval"
+  short_description: "Share a private review and track slide feedback"
+  default_prompt: "Use $client-approval to share a private review and track slide feedback. Show me the plan before spending or publishing."

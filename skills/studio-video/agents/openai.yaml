@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Studio Video"
+  short_description: "Create a narrated video with optional stage reviews"
+  default_prompt: "Use $studio-video to create a narrated video with optional stage reviews. Show me the plan before spending or publishing."

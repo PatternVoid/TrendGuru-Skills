@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Carousel Post"
+  short_description: "Plan slides, review layouts and prepare a swipe post"
+  default_prompt: "Use $carousel-post to plan slides, review layouts and prepare a swipe post. Show me the plan before spending or publishing."

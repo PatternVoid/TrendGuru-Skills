@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Content Calendar"
+  short_description: "Plan a campaign across dates, accounts and time zones"
+  default_prompt: "Use $weekly-content-plan to plan a campaign across dates, accounts and time zones. Show me the plan before spending or publishing."

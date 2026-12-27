@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Credit Budget"
+  short_description: "Estimate credits and dollars before starting work"
+  default_prompt: "Use $credit-budget to estimate credits and dollars before starting work. Show me the plan before spending or publishing."

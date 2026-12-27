@@ -1,33 +1,26 @@
 ---
 name: post-everywhere
-description: Use when the user wants to publish or schedule a post, video, image or carousel to several social networks at once (Instagram, TikTok, YouTube, Facebook Pages, X, LinkedIn), cross-post a file from their computer, add a first comment, or adapt one caption per network. Validates against every network's rules before anything goes out.
+description: "Publish, schedule or save selected content to one or more TrendGuru accounts. Upload a local video or photos, adapt captions, first comments and covers, or send a finished Studio run. For edits to existing posts use post-management."
 license: MIT
 ---
 
-# Post Everywhere
+# Deliver exactly the approved posts
 
-## Overview
+## Resolve the selection
 
-One TrendGuru call publishes to every connected account: now, at a scheduled time or as a draft. Local files upload once and go to all networks. Validation checks every network's rules (length, media type and count, required title, daily limit) before a single credit is spent.
+Match the requested workspace and handles with `list_profiles` and `list_accounts`. Check platform, connection and profile. Never infer “all” across unrelated brands. Write a row per approved item with its file or generation ID, destinations, local time with zone, UTC instant, caption and options. Resolve ambiguous dates, daylight-saving gaps and duplicate slots. Do not upload rejected takes, save extras as drafts or turn a request for a plan into scheduling.
 
-## Tools
+Check `list_posts` and `get_post` for duplicates, especially on reruns. Check `get_usage` for per-target charges, including X links. For a local file inspect playback, audio, aspect, language, safe areas and file type. Get upload permission before sending anything private.
 
-TrendGuru MCP server: `list_accounts`, `list_profiles`, `create_media_upload`, `validate_post`, `create_post`, `get_post`, `retry_post`, `list_posts`, `get_usage`.
+## Attach and validate
 
-## Workflow
+- For each selected local asset call `create_media_upload` with basename, actual MIME `contentType` and exact byte `size`. PUT the binary once to the returned `upload.url` with the same Content-Type within one hour. No multipart, redirect following, credentials or URL logging. Check the HTTP result. The media URL is public. Never use the signed PUT URL in a post. If binary transfer is unavailable, stop before creating a post.
+- Use `mediaIds` in display order or stable authorized public `mediaUrls`. IDs come before URLs when mixed. External video import can fail. Use the returned public URL for `coverUrl` on supported accounts. TikTok adds the cover as a first frame.
+- Construct `validate_post` with `text`, exact `accountIds` (1–25), media, YouTube `title` if needed, `textPerAccount` and `optionsPerAccount` keyed by account ID. For Instagram, YouTube, Facebook and LinkedIn use `firstComment` when requested. TikTok lacks this option. Do not silently move a URL between placements. Check TikTok `privacy` and YouTube `visibility`.
+- Use `publishAt` with an ISO offset for scheduling, `"now"` only for immediate publication. Omit it for a draft with review off. A review request can publish upon approval. Include the intended time in validation. Resolve every target issue, including `daily_limit_reached` and its `nextAvailableAt`. Revalidate changed payloads.
 
-1. **Accounts.** `list_accounts`. Match the networks the user named; confirm the list in one line when it is ambiguous.
-2. **Media.**
-   - Public URL: pass it in `mediaUrls`.
-   - Local file: `create_media_upload` with `filename`, `contentType`, exact `size`; PUT the bytes (`curl -T file.mp4 -H "Content-Type: video/mp4" "<upload url>"`); pass the `mediaId` in `mediaIds`.
-3. **Text per network.** One `text` for all, plus `textPerAccount` where a network needs its own voice: X short and punchy, LinkedIn longer and professional, Instagram with hashtags at the end, YouTube with a `title`.
-4. **Options.** `optionsPerAccount`: `firstComment` for Instagram, YouTube, Facebook and LinkedIn; `privacy` for TikTok; `visibility` for YouTube.
-5. **Validate.** `validate_post` with the same arguments and `publishAt`. Fix every issue it reports. An account at the daily limit returns `nextAvailableAt`: schedule at or after it.
-6. **Publish.** `create_post` with `publishAt: "now"`, an ISO time, or no `publishAt` for a draft.
-7. **Confirm.** `get_post` shows the status per account and the live links. A failed target: `retry_post`.
+## Commit once
 
-## Rules
+For authorized posts send the validated payload to `create_post` once per row. For an approved Studio generation check `get_generation` and existing `postId`. When no custom options, review or draft are needed, validate the equivalent final media and use `publish_generation` with `id` and `accountIds` instead. Omitting its time publishes immediately. Never invoke both delivery paths.
 
-- Publishing to an account is the user's call: never add accounts they did not ask for.
-- Each target costs credits when it goes out; X costs more. `get_usage` shows the balance.
-- Up to 10 posts per account in 24 hours on every network.
+Read `get_post` and report post ID, time, each target's actual state and available links. Track partial failures individually. A timeout or 502 can follow a successful write. Reconcile by ID or `list_posts`, time, asset, account and text before any retry. If still ambiguous, stop. Never repeat an entire batch.

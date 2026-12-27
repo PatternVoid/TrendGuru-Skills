@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Publish and Schedule"
+  short_description: "Send selected media to the intended social accounts"
+  default_prompt: "Use $post-everywhere to send selected media to the intended social accounts. Show me the plan before spending or publishing."

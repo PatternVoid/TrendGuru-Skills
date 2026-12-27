@@ -1,0 +1,4 @@
+interface:
+  display_name: "Remake a Trend with Your Cast"
+  short_description: "Remake a TrendGuru video shot by shot with your cast"
+  default_prompt: "Use $remake-trend-video to turn a TrendGuru breakdown into a local video with my characters and check every cut before sharing it."

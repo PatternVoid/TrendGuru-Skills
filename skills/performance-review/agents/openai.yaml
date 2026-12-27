@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Account Performance"
+  short_description: "Check analytics, attribution and breakout posts"
+  default_prompt: "Use $performance-review to check analytics, attribution and breakout posts. Show me the plan before spending or publishing."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · TikTok Creator Analysis"
+  short_description: "Study a public creator’s breakout videos and formats"
+  default_prompt: "Use $account-teardown to study a public creator’s breakout videos and formats. Show me the plan before spending or publishing."
