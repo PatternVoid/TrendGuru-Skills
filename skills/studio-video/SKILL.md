@@ -1,40 +1,31 @@
 ---
 name: studio-video
-description: Use when the user wants an original short video made from a topic or a saved format (faceless explainer, list video, story, chat video, subtitle clip, motion card) and wants to approve the script, frames and clips along the way before it is published. Drives the TrendGuru Studio stage by stage with the user in the loop.
+description: "Make an original hosted TrendGuru video from a brief, supplied material or saved format, choose images, AI clips or motion graphics and guide step-by-step or automatic production. For local shot-matched remakes use remake-trend-video."
 license: MIT
 ---
 
-# Studio Video, Reviewed Stage by Stage
+# Produce a Studio video
 
-## Overview
+## Choose a workflow
 
-The TrendGuru Studio writes the material and the script, draws the frames, animates the clips, records the voice and assembles the final vertical video. In step mode it stops after every stage so the user approves it or says what to change, right in the chat. A video the user likes becomes a format for more like it.
+Inspect `list_formats` for an existing format, variables and source. Use the matching `formatId` without a conflicting generator. A saved format can carry costly defaults. Otherwise choose `generator: "video"`. Preserve the brief, target language, aspect, duration, narrative facts and approved cast. For user-supplied material put the actual text in `topic` with `values.sourceMode` set to `provided` where supported. An article URL alone does not establish that the model read it.
 
-## Tools
+A compact estimate request looks like this.
 
-TrendGuru MCP server: `list_formats`, `create_generation`, `wait_generation`, `review_stage`, `create_media_upload`, `approve_generation`, `publish_generation`, `make_format`, `list_accounts`. Paid plans.
+```json
+{"generator":"video","topic":"Why the same train sounds different as it passes. Open on the pitch change.","language":"English","values":{"seconds":30,"sceneCount":5,"format":"9:16","visualMode":"image","zoom":true,"speech":"voiceover","voiceId":"auto","subtitles":true},"payFrom":"balance","reviewMode":"step","dryRun":true}
+```
 
-## Workflow
+Use `visualMode` of `image` for moving stills, `video` for clips, `motion` for procedural graphics or `auto` for a mix when supported. Use `speech: "none"` for silence and `oncamera` only for compatible video with audio. For music or narration set `clipAudio: false` when source sound is unnecessary. Verify that the selected model actually supports silent generation before claiming savings. Prefer native-language voices. For recurring characters use an existing compatible format, or use the local workflow with authorized reference sheets. Do not invent model IDs or assume unreleased settings are deployed.
 
-1. **Format.** `list_formats` shows saved and built-in formats. Use `formatId` when one fits; otherwise pass `generator` (`video`, `chat-video`, `motion-card`, `subtitle-clip`) and the topic.
-2. **Price.** `create_generation` with `dryRun: true`, the `topic`, `language` and any `values` (for example `{ "seconds": 30 }`). Show the credit estimate.
-3. **Start after the user agrees.** Same call without `dryRun`, `reviewMode: "step"`, and a `maxCredits` cap the user accepts.
-4. **Review loop.**
-   - `wait_generation` (up to 50 seconds per call) until `awaiting` names a stage.
-   - Show that stage: material or script text, frame and clip links, the `dashboardUrl`. Interactive clients show the widget.
-   - Ask the user: approve, or what to change.
-   - `review_stage` with `accept`, `redo` plus the user's feedback, `edit` with their edited text, `restore` to an earlier version, or `replace` with their own picture or clip (`create_media_upload` first).
-   - Repeat until the final video is ready.
-5. **Approve and publish.** `approve_generation`, ask which accounts, then `publish_generation` with `accountIds` and `publishAt`.
-6. **Keep the recipe.** If the user likes the result, `make_format` saves it for the next videos.
+## Quote and run
 
-## Special answers
+Call `get_usage` and `create_generation` with `dryRun: true`. Read `estimate.credits` including its parts. Confirm payer and budget. `payFrom: "own"` uses configured provider keys and may still consume service credits. With balance, `maxCredits` controls AI spend including redos. Check assembly, render and later posting costs separately against the total budget. Do not interpret missing prices as zero or auto-switch to paid balance on a key error.
 
-- `likeness_unsupported`: say at once that branded characters are not drawn and offer recognisable look-alike types (repeat with `lookalikes: true`) or the user's own pictures at the frames step.
-- `song_unsupported` or `request_unsupported`: change the topic, or pass `anyway: true` only when the check misread a harmless topic and the user agreed.
+Start with the same input after authorization, remove `dryRun`, set the agreed AI cap and keep `reviewMode: "step"` unless automatic production was requested. Retain the ID. `another: true` intentionally creates a second job. Do not use it for recovery. If the source or likeness is refused, respect the refusal and explain compatible alternatives without bypass flags.
 
-## Rules
+## Review
 
-- Never accept a stage on the user's behalf.
-- Redo spends credits again: say so before redoing paid stages.
-- `reviewMode: "auto"` only when the user explicitly wants the video without stops.
+Use `wait_generation` with `id` and `timeoutSeconds` up to 50. Inspect `awaiting` even when status is ready. After several unchanged waits give the dashboard link and pending ID. Present the actual material and script, frame or clip previews and the cost so far. For each explicit approval use `review_stage` with `id`, exact `taskId` or stage and `action: "accept"`. A broad image or clip accept covers every waiting item in that stage. Never approve unseen work on the user's behalf.
+
+For changes inspect `get_generation` again. Use the exact task and `redo` with feedback or `edit` with the complete material or script output. Editing a media prompt can regenerate a paid asset. For failure use `retry_generation` only on the failed ID and within authorized spend. Verify final audio, caption sync, identifiers and all media. Only use `approve_generation` after final approval. Publishing is distinct and `publish_generation` defaults to immediate posting. Keep the result in Studio until requested.

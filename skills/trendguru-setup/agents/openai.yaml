@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Connect TrendGuru"
+  short_description: "Verify MCP access, workspace and connected accounts"
+  default_prompt: "Use $trendguru-setup to verify MCP access, workspace and connected accounts. Show me the plan before spending or publishing."

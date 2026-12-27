@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Studio Formats"
+  short_description: "Reuse Studio settings and plan a consistent series"
+  default_prompt: "Use $studio-formats to reuse Studio settings and plan a consistent series. Show me the plan before spending or publishing."

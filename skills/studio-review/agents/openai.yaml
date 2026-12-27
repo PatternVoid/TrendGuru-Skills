@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Studio Review"
+  short_description: "Review a generation or fix a single shot in Studio"
+  default_prompt: "Use $studio-review to review a generation or fix a single shot in Studio. Show me the plan before spending or publishing."

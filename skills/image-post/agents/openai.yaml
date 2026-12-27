@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Image and Text Posts"
+  short_description: "Draft a caption or create one illustrated post"
+  default_prompt: "Use $image-post to draft a caption or create one illustrated post. Show me the plan before spending or publishing."

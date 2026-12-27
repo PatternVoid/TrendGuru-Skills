@@ -1,7 +1,7 @@
 {
   "name": "trendguru",
-  "description": "Social media workflows for AI agents on top of the TrendGuru MCP server: trend radar briefs, AI copies of trending videos, shot-by-shot local remakes with your cast, Studio videos and carousels reviewed stage by stage, cross-posting to Instagram, TikTok, YouTube, Facebook, X and LinkedIn, performance reviews and weekly content plans.",
-  "version": "1.1.0",
+  "description": "TrendGuru MCP workflows for trend research, local video remakes, Studio production, budget checks, approvals, publishing and analytics.",
+  "version": "1.2.0",
   "author": {
     "name": "TrendGuru",
     "url": "https://trend.guru"

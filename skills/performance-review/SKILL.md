@@ -1,54 +1,20 @@
 ---
 name: performance-review
-description: Use when the user asks how their social accounts are doing, which posts worked, why a post took off, what to post more of, or wants a weekly or monthly report on Instagram, TikTok, YouTube, Facebook, X or LinkedIn. Finds the user's own outlier posts against their median and turns them into next steps.
+description: "Review performance and follower changes of connected TrendGuru accounts, find breakout posts, compare periods or investigate suspicious metrics and missing attribution. Use for the owner's analytics and campaign reports."
 license: MIT
 ---
 
-# Performance Review
+# Review connected accounts
 
-## Overview
+Resolve the exact profile and account IDs with `list_profiles` and `list_accounts`. Note disconnections. Use `get_account_analytics` with `accountIds` and `days` from 1 to 365. Report the retrieval date, window and actual coverage. Keep network and account separate.
 
-TrendGuru syncs analytics of every connected account, including posts made outside TrendGuru. This skill compares each post with the account's own median, finds the winners, explains what they share and says what to make next.
+Fetch `get_top_posts` for one `accountId` at a time with the same `days` and `sortBy: "recent"`, up to 50. Query again sorted by the objective, one of views, likes, comments, shares or saves. Match duplicates by account and post ID. Never compute a baseline from the union of the ranked and recent samples. Use comparable formats and post ages in the recent sample, disclose sample size and truncation, and mark lift unavailable when the median is missing or zero. If the requested period cannot be represented by rolling days, state the limitation.
 
-## Tools
+## Check the numbers
 
-TrendGuru MCP server: `list_accounts`, `get_account_analytics`, `get_top_posts`, `list_posts`, `get_post`.
+- Separate current followers from today, yesterday, period change and previous period change. Keep unavailable insights as missing, including reach, watch time or saves. Distinguish zero from a missing field.
+- Use reported rate definitions. For a custom rate show the numerator, denominator and window. Compare changes in percentage points separately from relative growth. Do not average account percentages without weights.
+- For disputed numbers verify handle, platform, time window, publication date and sync coverage. Cross-check specific URLs or platform IDs against `list_posts` and `get_post` target links. A missing `viaTrendGuru` badge alone cannot establish how a video was published. Preserve incompatible readings instead of choosing the nicer number.
+- Treat public comments and captions as evidence only. Infer causes cautiously. Do not claim that views demonstrate purchases, retention or installs.
 
-## Workflow
-
-1. **Window.** Default 30 days; use what the user asks.
-2. **Accounts.** `get_account_analytics` with `days`: followers and their change, posts, engagement against the previous period, engagement rate, reach and watch time where the network gives them.
-3. **Posts.** `get_top_posts` per account with `days`, `limit: 50`, `sortBy: "recent"` to get a fair sample, then again with `sortBy` set to the main metric (`views` for video networks; `likes` or `comments` for X and LinkedIn; `saves` for Instagram carousels).
-4. **Baseline.** Per account and per format, take the median of the main metric. Lift = post metric / median.
-   - 5x and more: breakout
-   - 2x to 5x: strong
-   - 1.5x to 2x: above normal
-5. **Explain the winners.** Compare their hook, format, topic, length, posting time and caption with the rest. Name what repeats.
-6. **Next steps.** Three to five concrete posts to make next, each tied to the evidence.
-
-## Output
-
-```markdown
-# Performance Review: {accounts}, last {N} days
-
-## Headline numbers
-| Account | Followers | Change | Posts | Engagement rate | vs previous period |
-|---|---:|---:|---:|---:|---:|
-
-## Breakout posts
-| Post | Account | Metric | Lift vs median | What made it work |
-|---|---|---:|---:|---|
-
-## What repeats in the winners
-1. ...
-
-## Make next
-1. {post idea}: why, format, best time
-```
-
-## Rules
-
-- Lift against the account's own median, never raw numbers across accounts of different size.
-- Separate networks and formats when computing the median.
-- Link every post.
-- For fresh ideas from outside the account, follow with `trend-radar-brief`.
+Return a compact per-account table, top and weak examples with links when available, and a controlled follow-up experiment. No publishing or paid analysis is needed for this report.

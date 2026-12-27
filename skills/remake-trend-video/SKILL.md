@@ -32,7 +32,17 @@ node "<skill>/scripts/timeline.mjs" plan breakdown.json 30 > plan.json
 
 Use the available local renderer or the user's preferred generator. Test a difficult action and a close-up first. For 2D, separate expressions, hands, objects and backgrounds so actions have visible consequences. For generated clips, use supported character references, pick the nearest supported duration, then retime and trim to the locked frame range. Disable generated audio when replacing it. Reuse approved assets. Before paid work check cost, approved limits and which assets may be sent outside the machine.
 
-Record narration in the target language. Use word or character alignment to split a continuous take at phrase boundaries. Fit each line to its own time window with silence or pitch-preserving tempo changes. Listen to the fastest lines and last syllables. Prefer another take for rushed or clipped speech. Show short caption groups in the lower safe area, away from controls and faces. Keep written identifiers intact during speech normalization. Mix only permitted audio under the voice. Export a constant-frame-rate H.264 MP4, typically 1080×1920 for 9:16, with AAC when voiced.
+For a talking character, use a clean neutral face with no drawn mouth under the replacement layer. Hide the original mouth, including lip edges and teeth, through every pose. Place only one mouth in face-local coordinates. Use closed, open and rounded shapes synced to the speaker. Keep listeners and voiceover-only scenes free of speech motion. Check stills at silence, maximum opening, turns and prop crossings.
+
+Record a continuous take in the target language. For character timestamps like ElevenLabs alignment run the following **locally**. Keep the response private. It may contain the audio itself.
+
+~~~sh
+node "<skill>/scripts/voice-audit.mjs" plan.json take.json
+~~~
+
+Use arrays of characters, start times and end times in seconds from the same take. The helper flags hypothetical isolated lines above 1.35× for listening. This is a review heuristic. It cannot measure source delivery. A caption is no evidence of when the original narrator paused. Keep the cuts locked, group narration into phrases across cuts and respect pauses, reveals and speaker changes. Use nearby slack before pitch-preserving tempo adjustments. If a passage still sounds rushed, re-record it. Ask before changing locked wording or length. Check word coverage, final syllables and sync after mixing. Time captions from the adjusted speech. Show short caption groups in the lower safe area, away from controls and faces. Keep written identifiers intact during speech normalization. Mix only permitted audio under the voice. Export a constant-frame-rate H.264 MP4, typically 1080×1920 for 9:16, with AAC when voiced.
+
+For verbatim, space-separated captions, append a third file to the voice audit command. Export the actual display intervals as a JSON array with text, start and end in seconds. Inspect every cue flagged under 450 ms, a heuristic for flashing captions. Check longer cues for reading speed too. Rebalance neighboring cues, split long lines and avoid animating every word. Review the final file at normal speed on a phone-sized display.
 
 ## Verify and deliver
 

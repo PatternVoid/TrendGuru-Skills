@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Trend Radar"
+  short_description: "Find rising videos, sounds and repeatable hooks"
+  default_prompt: "Use $trend-radar-brief to find rising videos, sounds and repeatable hooks. Show me the plan before spending or publishing."

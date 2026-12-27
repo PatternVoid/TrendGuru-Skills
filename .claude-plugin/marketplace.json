@@ -5,14 +5,14 @@
     "url": "https://trend.guru"
   },
   "metadata": {
-    "description": "TrendGuru social media workflows for AI agents: trend radar, AI copies of trends, local remakes, Studio videos and carousels, cross-posting and analytics through the TrendGuru MCP server."
+    "description": "TrendGuru MCP workflows for trend research, local video remakes, Studio production, budget checks, approvals, publishing and analytics."
   },
   "plugins": [
     {
       "name": "trendguru",
       "source": "./",
-      "description": "Trend radar, AI copies of trending videos, shot-by-shot local remakes with your cast, Studio videos and carousels, cross-posting to six networks, performance reviews and content plans through the TrendGuru MCP server.",
-      "version": "1.1.0"
+      "description": "TrendGuru MCP workflows for trend research, local video remakes, Studio production, budget checks, approvals, publishing and analytics.",
+      "version": "1.2.0"
     }
   ]
 }

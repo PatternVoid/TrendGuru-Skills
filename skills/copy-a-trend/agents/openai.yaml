@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Adapt a Trend"
+  short_description: "Quote a Studio adaptation for a new topic or audience"
+  default_prompt: "Use $copy-a-trend to quote a Studio adaptation for a new topic or audience. Show me the plan before spending or publishing."

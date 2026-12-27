@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Manage Posts"
+  short_description: "Inspect, edit or recover an existing publication"
+  default_prompt: "Use $post-management to inspect, edit or recover an existing publication. Show me the plan before spending or publishing."

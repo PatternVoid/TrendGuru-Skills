@@ -1,0 +1,4 @@
+interface:
+  display_name: "TrendGuru · Short Clips"
+  short_description: "Create chat videos, motion cards or timed subtitles"
+  default_prompt: "Use $clip-production to create chat videos, motion cards or timed subtitles. Show me the plan before spending or publishing."
