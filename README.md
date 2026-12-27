@@ -33,11 +33,20 @@ The first call opens TrendGuru sign-in: pick a workspace and allow access. An AP
 |---|---|---|
 | [`trend-radar-brief`](skills/trend-radar-brief/) | "What is taking off in my niche this week?" | Videos from small accounts that beat their own median, hooks, formats, rising sounds, ideas for your brand |
 | [`copy-a-trend`](skills/copy-a-trend/) | "Make my own version of this trend in Spanish" | A new original video in the same format, made within a credit cap you approve, ready to publish |
+| [`remake-trend-video`](skills/remake-trend-video/) | "Use my two character sheets to remake this trend shot by shot. Keep the script and timing." | A local video with your cast, a source link and a timing check against the MCP breakdown |
 | [`studio-video`](skills/studio-video/) | "Make a 30-second faceless video about compound interest" | Script, frames, clips and voice, each shown to you for approval, then the final video |
 | [`carousel-post`](skills/carousel-post/) | "Turn this trend into a 7-slide Instagram carousel" | Slides with AI pictures and laid-out text plus three caption options |
 | [`post-everywhere`](skills/post-everywhere/) | "Post this video to TikTok, Reels and Shorts tomorrow at 6 pm" | One validated post to every network, with a caption tuned per network |
 | [`performance-review`](skills/performance-review/) | "Which of my posts worked this month and why?" | Your breakout posts against your own median and what to make next |
 | [`weekly-content-plan`](skills/weekly-content-plan/) | "Plan and schedule next week" | A calendar built on your winners and fresh trends, produced and scheduled |
+
+## Make an episode with your own cast
+
+Give the agent your character sheets and a radar link, or ask it to find a video in a niche you follow. Try this prompt.
+
+> Use remake-trend-video. Take the selected trend from my radar and cast my fox and owl in the two lead roles. Keep the story, narration, silent beats and cuts. Render locally, check the timing, and show me the result before uploading anything.
+
+The agent uses the full TrendGuru breakdown and your local creative tools. The bundled [timing helper](skills/remake-trend-video/scripts/timeline.mjs) uses Node.js 18+ and FFprobe. It can check an episode even when the reference exceeds Studio’s automatic copy limit. You need a local renderer and permission to reuse the material.
 
 ## How it works
 
@@ -45,6 +54,7 @@ The first call opens TrendGuru sign-in: pick a workspace and allow access. An AP
 TrendGuru MCP server (https://trend.guru/api/mcp)
         │
         ├─ trend radar ── trend-radar-brief ── copy-a-trend
+        ├─ local video ─ remake-trend-video
         ├─ Studio ─────── studio-video, carousel-post
         ├─ publishing ─── post-everywhere
         └─ analytics ──── performance-review

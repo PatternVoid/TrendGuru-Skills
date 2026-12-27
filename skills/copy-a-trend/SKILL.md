@@ -1,6 +1,6 @@
 ---
 name: copy-a-trend
-description: Use when the user wants their own version of a trending TikTok or YouTube Short, asks to "copy this trend", "make a video like this one", remake a viral format on their topic or in another language, then publish it. Runs TrendGuru AI copy end to end with a price confirmed by the user and a hard credit cap.
+description: Use when the user wants their own version of a trending TikTok or YouTube Short, wants to remake a viral format on their topic or in another language, then publish it. For a shot-by-shot remake with the same story, script and timing, use remake-trend-video. Runs TrendGuru AI copy end to end with a price confirmed by the user and a hard credit cap.
 license: MIT
 ---
 
