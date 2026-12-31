@@ -12,6 +12,8 @@ codex mcp add trendguru --url https://trend.guru/api/mcp
 codex mcp login trendguru
 ```
 
+**No installation** — an agent connected to the MCP server gets the same workflows from its `get_skill` tool. Installed skills start more reliably, because the client offers them by itself.
+
 Select Codex in the installer. For a manual project install, copy selected directories under `skills/` into `.agents/skills/`, keeping each folder intact. Start a fresh session. Invoke a skill with `$trendguru-setup` or describe the task.
 
 **Claude Code** — enter the following in Claude Code. The plugin bundles the MCP server.

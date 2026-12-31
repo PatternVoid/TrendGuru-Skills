@@ -15,7 +15,7 @@ license: MIT
 
 - `generate_text` takes `data.model` and `data.brief`. Keep supported language, tone and number of variants explicit. Count variants in the budget.
 - `generate_image` takes a model and prompt. Use `data.reference` for an authorized image only when supported. Check crop, unintended text, factual claims and resemblance.
-- `generate_video` takes a model and prompt. Verify allowed seconds, aspect and support for `data.image` before sending a starting frame. Check playback and sound before delivery.
+- `generate_video` takes a model and prompt. Verify allowed seconds, aspect and support for `data.image` before sending a starting frame. For recurring characters pass the same ordered `data.references` to `quote_model` and `generate_video` without `data.image`, name them `@Image1`, `@Image2` in the prompt and respect `maxReferenceImages` from `get_studio_catalog`. Check playback and sound before delivery.
 - `transcribe_media` uses `data.url`. Select the transcriber and language. Verify names and written identifiers against the audio. Confirm cost before sending private recordings to a provider.
 - For template animation read `list_render_templates` and call `quote_render` with the chosen `data.template`, its values inside `data.data` and supported `data.seconds`. Start `render_template` only for the approved payload and price. Template rendering can incur service credits independently of AI.
 

@@ -12,7 +12,7 @@
       "name": "trendguru",
       "source": "./",
       "description": "TrendGuru MCP workflows for Radar, sources, recurring characters, local and external video, Studio Autopilot, budgets, approvals, publishing and analytics.",
-      "version": "1.5.1"
+      "version": "1.6.0"
     }
   ]
 }
